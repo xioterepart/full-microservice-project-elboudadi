@@ -1,0 +1,100 @@
+<div class="profile">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Profil</p>
+      <h1>{{ name }}</h1>
+      <p class="headline">{{ headline }}</p>
+      <div class="summary">
+        <p *ngFor="let line of summary">{{ line }}</p>
+      </div>
+      <div class="cta">
+        <a [href]="'mailto:' + contact.email" class="btn primary">Me contacter</a>
+        <a routerLink="/products" class="btn ghost">Voir la plateforme</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Contact</h3>
+      <ul>
+        <li><strong>Téléphone</strong><span>{{ contact.phone }}</span></li>
+        <li><strong>E-mail</strong><span>{{ contact.email }}</span></li>
+        <li><strong>Adresse</strong><span>{{ contact.address }}</span></li>
+        <li><strong>Portfolio</strong><a [href]="contact.portfolio" target="_blank" rel="noreferrer">{{ contact.portfolio }}</a></li>
+        <li><strong>LinkedIn</strong><a [href]="contact.linkedin" target="_blank" rel="noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Expérience Professionnelle</h2>
+      <div class="experience" *ngFor="let exp of experiences">
+        <div class="exp-header">
+          <div>
+            <p class="eyebrow">{{ exp.company }} – {{ exp.location }}</p>
+            <h3>{{ exp.title }}</h3>
+          </div>
+          <span class="period">{{ exp.period }}</span>
+        </div>
+        <ul>
+          <li *ngFor="let bullet of exp.bullets">{{ bullet }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Compétences</h2>
+      <div class="pill-group" *ngFor="let skill of skills">
+        <p class="eyebrow">{{ skill.category }}</p>
+        <div class="pills">
+          <span class="pill" *ngFor="let item of skill.items">{{ item }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Projets Académiques</h2>
+      <ul class="bullets">
+        <li *ngFor="let project of projects">{{ project }}</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Parcours Académique</h2>
+      <div class="experience" *ngFor="let edu of education">
+        <div class="exp-header">
+          <div>
+            <p class="eyebrow">{{ edu.school }}</p>
+            <h3>{{ edu.program }}</h3>
+          </div>
+          <span class="period">{{ edu.period }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Engagements</h2>
+      <ul class="bullets">
+        <li *ngFor="let eng of engagements">{{ eng }}</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Langues & Intérêts</h2>
+      <div class="pill-group">
+        <p class="eyebrow">Langues</p>
+        <div class="pills">
+          <span class="pill" *ngFor="let lang of languages">{{ lang.name }} – {{ lang.level }}</span>
+        </div>
+      </div>
+      <div class="pill-group">
+        <p class="eyebrow">Intérêts</p>
+        <div class="pills">
+          <span class="pill" *ngFor="let interest of interests">{{ interest }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
